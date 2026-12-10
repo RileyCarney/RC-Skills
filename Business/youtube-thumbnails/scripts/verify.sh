@@ -49,7 +49,7 @@ dimensions() {
     [ -n "$w" ] && [ -n "$h" ] && { printf '%sx%s' "$w" "$h"; return; }
   fi
   if have identify; then
-    out=$(identify -format '%wx%h' "$f" 2>/dev/null)
+    out=$(identify -format '%wx%h\n' "${f}[0]" 2>/dev/null | head -n1)
     [ -n "$out" ] && { printf '%s' "$out"; return; }
   fi
   printf ''
@@ -91,12 +91,16 @@ while IFS= read -r f; do
     errs+=("could not read dimensions")
   else
     w=${dim%x*}; h=${dim#*x}
-    if [ "$w" != "$WANT_W" ] || [ "$h" != "$WANT_H" ]; then
-      errs+=("dimensions ${dim}, want ${WANT_W}x${WANT_H}")
-    fi
-    # 16:9 check (independent of exact size): w*9 == h*16
-    if [ -n "$w" ] && [ -n "$h" ] && [ $((w * 9)) -ne $((h * 16)) ]; then
-      errs+=("aspect ratio not 16:9 (${dim})")
+    if ! [[ "$w" =~ ^[0-9]+$ ]] || ! [[ "$h" =~ ^[0-9]+$ ]]; then
+      errs+=("invalid dimensions '${dim}'")
+    else
+      if [ "$w" != "$WANT_W" ] || [ "$h" != "$WANT_H" ]; then
+        errs+=("dimensions ${dim}, want ${WANT_W}x${WANT_H}")
+      fi
+      # 16:9 check (independent of exact size): w*9 == h*16
+      if [ $((w * 9)) -ne $((h * 16)) ]; then
+        errs+=("aspect ratio not 16:9 (${dim})")
+      fi
     fi
   fi
 

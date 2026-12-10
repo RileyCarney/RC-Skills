@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import sys
 from pathlib import Path
 
 
@@ -15,6 +16,10 @@ def main() -> None:
     parser.add_argument("--max-results", type=int, default=25)
     parser.add_argument("--docs-dir", type=Path, default=default_docs)
     args = parser.parse_args()
+
+    if not args.docs_dir.is_dir():
+        print(f"Docs directory not found: {args.docs_dir}", file=sys.stderr)
+        sys.exit(1)
 
     pattern = re.compile(args.query, re.IGNORECASE)
     results: list[tuple[int, str, int, str]] = []

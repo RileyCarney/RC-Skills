@@ -75,7 +75,7 @@ Good  title: "I built a PC in 24 hours"   thumb text: "$200 BUDGET?!"
 The Bad version spends both surfaces on the same words. The Good version lets the
 thumbnail carry the stakes the title leaves implicit. The *full* title<->thumbnail
 promise pairing — which surface owns which half of the hook — belongs to
-[youtube-packaging](../youtube-packaging/SKILL.md). Here, just don't duplicate.
+youtube-packaging. Here, just don't duplicate.
 
 ## Variant design for the A/B test
 
@@ -109,7 +109,7 @@ Thumbnail -> "Test & Compare" -> add variants.
 - **Runs up to ~2 weeks**, then YouTube auto-promotes the winner.
 - Let it reach significance — don't call it after two days of noise.
 
-The over-promise trap is the seam to [youtube-packaging](../youtube-packaging/SKILL.md):
+The over-promise trap is the seam to youtube-packaging:
 if your tests keep crowning the "boring" variant, the flashy one is writing a check
 the video doesn't cash. That is a promise problem, not an image problem.
 

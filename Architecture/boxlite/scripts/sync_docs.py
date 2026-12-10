@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import urllib.request
 from pathlib import Path
@@ -31,12 +32,17 @@ def extract_pages(docs_dir: Path) -> int:
             start = i - 1 if i > 0 and lines[i - 1].startswith("# ") else i
             pages.append((rel_path, start))
 
+    resolved_docs = docs_dir.resolve()
     for idx, (rel_path, start) in enumerate(pages):
         end = pages[idx + 1][1] - 1 if idx + 1 < len(pages) else len(lines) - 1
         while end > start and not lines[end].strip():
             end -= 1
-        rel_file = rel_path if rel_path.endswith(".md") else f"{rel_path}.md"
-        out_path = docs_dir / rel_file
+        rel_file = rel_path.lstrip("/\\")
+        if not rel_file.endswith(".md"):
+            rel_file = f"{rel_file}.md"
+        out_path = (resolved_docs / rel_file).resolve()
+        if os.path.commonpath([str(resolved_docs), str(out_path)]) != str(resolved_docs):
+            raise ValueError(f"Refusing to write outside docs_dir: {rel_path}")
         out_path.parent.mkdir(parents=True, exist_ok=True)
         out_path.write_text("\n".join(lines[start : end + 1]) + "\n", encoding="utf-8")
 

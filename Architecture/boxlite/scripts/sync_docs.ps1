@@ -21,8 +21,10 @@ $llmsFullPath = Join-Path $DocsDir "llms-full.txt"
 if (-not $SkipDownload) {
     Write-Host "Downloading https://docs.boxlite.ai/llms.txt ..."
     curl.exe -fsSL "https://docs.boxlite.ai/llms.txt" -o $llmsTxtPath
+    if ($LASTEXITCODE -ne 0) { throw "curl.exe failed downloading llms.txt (exit $LASTEXITCODE)" }
     Write-Host "Downloading https://docs.boxlite.ai/llms-full.txt ..."
     curl.exe -fsSL "https://docs.boxlite.ai/llms-full.txt" -o $llmsFullPath
+    if ($LASTEXITCODE -ne 0) { throw "curl.exe failed downloading llms-full.txt (exit $LASTEXITCODE)" }
 }
 
 if (-not (Test-Path $llmsFullPath)) {
@@ -45,6 +47,7 @@ for ($i = 0; $i -lt $lines.Count; $i++) {
 
 Write-Host "Found $($pages.Count) documentation pages in llms-full.txt."
 
+$resolvedDocs = (Resolve-Path -Path $DocsDir).Path.TrimEnd('\', '/')
 $utf8NoBom = New-Object System.Text.UTF8Encoding($false)
 for ($j = 0; $j -lt $pages.Count; $j++) {
     $start = $pages[$j].StartLine
@@ -54,11 +57,14 @@ for ($j = 0; $j -lt $pages.Count; $j++) {
         $end--
     }
 
-    $rel = $pages[$j].RelPath -replace '/', [IO.Path]::DirectorySeparatorChar
+    $rel = ($pages[$j].RelPath -replace '/', [IO.Path]::DirectorySeparatorChar).TrimStart('\', '/')
     if (-not $rel.EndsWith(".md")) {
         $rel = "$rel.md"
     }
-    $outPath = Join-Path $DocsDir $rel
+    $outPath = [System.IO.Path]::GetFullPath((Join-Path $resolvedDocs $rel))
+    if (-not $outPath.StartsWith($resolvedDocs + [IO.Path]::DirectorySeparatorChar, [System.StringComparison]::OrdinalIgnoreCase)) {
+        throw "Refusing to write outside DocsDir: $($pages[$j].RelPath)"
+    }
     $outParent = Split-Path -Parent $outPath
     New-Item -ItemType Directory -Force -Path $outParent | Out-Null
 

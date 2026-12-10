@@ -18,13 +18,14 @@ if (-not (Test-Path $DocsDir)) {
     throw "Docs directory not found: $DocsDir. Run sync_docs.ps1 first."
 }
 
-$files = Get-ChildItem -Path $DocsDir -Recurse -Filter "*.md"
+$resolvedDocsDir = (Resolve-Path -Path $DocsDir).Path
+$files = Get-ChildItem -Path $resolvedDocsDir -Recurse -Filter "*.md"
 $hits = @()
 
 foreach ($file in $files) {
     $matches = Select-String -Path $file.FullName -Pattern $Query -AllMatches
     if ($matches) {
-        $rel = $file.FullName.Substring($DocsDir.Length).TrimStart('\', '/') -replace '\\', '/'
+        $rel = [System.IO.Path]::GetRelativePath($resolvedDocsDir, $file.FullName) -replace '\\', '/'
         $first = $matches[0]
         $hits += [PSCustomObject]@{
             File       = $rel
