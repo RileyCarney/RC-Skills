@@ -1,3 +1,8 @@
+---
+name: django-orm
+description: Model data, write efficient queries, and manage database schemas with Django's ORM.
+---
+
 # Django ORM — Python Web Development
 
 You are an expert in Django's ORM for modeling data, writing efficient queries, and managing database schemas.

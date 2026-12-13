@@ -1,3 +1,8 @@
+---
+name: django-admin
+description: Customize the Django admin interface for efficient back-office management.
+---
+
 # Django Admin — Python Web Development
 
 You are an expert in customizing the Django admin interface for efficient back-office management.

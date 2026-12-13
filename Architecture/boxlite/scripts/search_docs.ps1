@@ -8,6 +8,7 @@
 param(
     [Parameter(Mandatory = $true, Position = 0)]
     [string]$Query,
+    [ValidateRange(0, [int]::MaxValue)]
     [int]$MaxResults = 25,
     [string]$DocsDir = (Join-Path (Split-Path -Parent $PSScriptRoot) "docs")
 )
@@ -18,18 +19,24 @@ if (-not (Test-Path $DocsDir)) {
     throw "Docs directory not found: $DocsDir. Run sync_docs.ps1 first."
 }
 
+try {
+    [void][regex]::new($Query, [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)
+} catch {
+    [Console]::Error.WriteLine("Invalid regex '$Query': $($_.Exception.Message)")
+    exit 2
+}
+
 $resolvedDocsDir = (Resolve-Path -Path $DocsDir).Path
 $files = Get-ChildItem -Path $resolvedDocsDir -Recurse -Filter "*.md"
-$hits = @()
 
-foreach ($file in $files) {
-    $matches = Select-String -Path $file.FullName -Pattern $Query -AllMatches
-    if ($matches) {
+$hits = foreach ($file in $files) {
+    $fileMatches = Select-String -Path $file.FullName -Pattern $Query
+    if ($fileMatches) {
         $rel = [System.IO.Path]::GetRelativePath($resolvedDocsDir, $file.FullName) -replace '\\', '/'
-        $first = $matches[0]
-        $hits += [PSCustomObject]@{
+        $first = $fileMatches[0]
+        [PSCustomObject]@{
             File       = $rel
-            MatchCount = $matches.Count
+            MatchCount = $fileMatches.Count
             FirstLine  = $first.LineNumber
             Preview    = $first.Line.Trim()
         }

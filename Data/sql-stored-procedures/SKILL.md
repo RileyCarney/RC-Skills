@@ -1,3 +1,8 @@
+---
+name: sql-stored-procedures
+description: Design and write stored procedures, user-defined functions, and triggers in PostgreSQL, MySQL, and SQL Server.
+---
+
 # Stored Procedures — SQL
 
 You are an expert in stored procedures, user-defined functions, and triggers for encapsulating server-side logic in PostgreSQL, MySQL, and SQL Server.

@@ -1,3 +1,8 @@
+---
+name: django-rest
+description: Build structured RESTful APIs with Django REST Framework (DRF).
+---
+
 # Django REST Framework — Python Web Development
 
 You are an expert in Django REST Framework (DRF) for building robust, well-structured RESTful APIs.

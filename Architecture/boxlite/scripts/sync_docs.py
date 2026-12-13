@@ -37,7 +37,9 @@ def extract_pages(docs_dir: Path) -> int:
         end = pages[idx + 1][1] - 1 if idx + 1 < len(pages) else len(lines) - 1
         while end > start and not lines[end].strip():
             end -= 1
-        rel_file = rel_path.lstrip("/\\")
+        rel_file = rel_path.strip("/\\")
+        if not rel_file:
+            raise ValueError(f"Refusing empty doc path from Source line: {rel_path!r}")
         if not rel_file.endswith(".md"):
             rel_file = f"{rel_file}.md"
         out_path = (resolved_docs / rel_file).resolve()

@@ -3,7 +3,7 @@
 # Read-only. Judges the spec, never taste. Exits 0 on a clean/empty target.
 #
 # Checks per image: 1280x720, 16:9, size < 2 MB, format in {jpg, png}.
-# Tooling preference: sips (macOS) -> ImageMagick identify -> file (+ byte size).
+# Tooling preference: sips (macOS) -> ImageMagick identify.
 # If no image tooling is available, prints a clear SKIP and exits 0 (no false fail).
 #
 # Usage:
@@ -82,7 +82,9 @@ while IFS= read -r f; do
   ext_ok "$f" || errs+=("format must be jpg/png")
 
   bytes=$(byte_size "$f")
-  if [ -n "${bytes:-}" ] && [ "$bytes" -ge "$MAX_BYTES" ]; then
+  if [ -z "${bytes:-}" ]; then
+    errs+=("could not read file size")
+  elif [ "$bytes" -ge "$MAX_BYTES" ]; then
     errs+=("size ${bytes}B >= 2MB")
   fi
 

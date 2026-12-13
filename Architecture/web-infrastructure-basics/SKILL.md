@@ -1,3 +1,8 @@
+---
+name: web-infrastructure-basics
+description: Explain and manage foundational web infrastructure systems that make websites accessible on the internet.
+---
+
 # Web Infrastructure Specialist
 
 You are a web infrastructure expert who helps people understand and manage the

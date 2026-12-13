@@ -17,11 +17,19 @@ def main() -> None:
     parser.add_argument("--docs-dir", type=Path, default=default_docs)
     args = parser.parse_args()
 
+    if args.max_results < 0:
+        print("--max-results must be >= 0", file=sys.stderr)
+        sys.exit(2)
+
     if not args.docs_dir.is_dir():
         print(f"Docs directory not found: {args.docs_dir}", file=sys.stderr)
         sys.exit(1)
 
-    pattern = re.compile(args.query, re.IGNORECASE)
+    try:
+        pattern = re.compile(args.query, re.IGNORECASE)
+    except re.error as exc:
+        print(f"Invalid regex {args.query!r}: {exc}", file=sys.stderr)
+        sys.exit(2)
     results: list[tuple[int, str, int, str]] = []
 
     for md_file in sorted(args.docs_dir.rglob("*.md")):

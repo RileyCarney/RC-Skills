@@ -1,3 +1,8 @@
+---
+name: youtube-thumbnails
+description: Design YouTube thumbnails that survive the 320x180 mobile feed, test single-axis variants in Studio Test & Compare (watch-time share), and log results to the channel wiki.
+---
+
 # YouTube thumbnails
 
 Design thumbnails that survive the mobile feed, test them so the winner is a
@@ -116,7 +121,7 @@ the video doesn't cash. That is a promise problem, not an image problem.
 ## The feedback loop (wiki)
 
 Every test result goes to the channel wiki. Exact path:
-`DOCS/youtube/`. `DOCS/' is an **OKF v0.1** bundle: both files
+`02-DOCS/wiki/youtube/`. `02-DOCS/wiki/` is an **OKF v0.1** bundle: both files
 below carry file-level frontmatter with a non-empty `type` (`thumbnail-experiment`)
 plus the OKF surface (`title`, `description`, `tags`, `timestamp`) shared with the
 api/strategy/packaging siblings, and cross-references use standard markdown links,

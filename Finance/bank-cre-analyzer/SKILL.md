@@ -1,3 +1,8 @@
+---
+name: bank-cre-analyzer
+description: Evaluate bank financial PDFs for commercial real estate (CRE) loan risks using a latent-distress framework and produce a structured HTML report with Lean 4 proofs.
+---
+
 # Skill Name: Bank CRE Risk Analyzer
 
 # Description: Evaluates bank financial PDFs for commercial real estate (CRE) loan risks using an econometrically corrected latent-distress framework, and outputs a structured HTML report with a formally verified stock recommendation backed by Lean 4 proofs.

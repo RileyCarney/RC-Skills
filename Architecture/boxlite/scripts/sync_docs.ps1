@@ -32,13 +32,11 @@ if (-not (Test-Path $llmsFullPath)) {
 }
 
 $lines = Get-Content -Path $llmsFullPath -Encoding UTF8
-$pages = @()
-
-for ($i = 0; $i -lt $lines.Count; $i++) {
+$pages = for ($i = 0; $i -lt $lines.Count; $i++) {
     if ($lines[$i] -match '^Source: https://docs\.boxlite\.ai/(.+)$') {
         $relPath = $Matches[1].Trim()
         $startLine = if ($i -gt 0 -and $lines[$i - 1] -match '^# ') { $i - 1 } else { $i }
-        $pages += [PSCustomObject]@{
+        [PSCustomObject]@{
             RelPath   = $relPath
             StartLine = $startLine
         }
@@ -57,7 +55,10 @@ for ($j = 0; $j -lt $pages.Count; $j++) {
         $end--
     }
 
-    $rel = ($pages[$j].RelPath -replace '/', [IO.Path]::DirectorySeparatorChar).TrimStart('\', '/')
+    $rel = ($pages[$j].RelPath -replace '/', [IO.Path]::DirectorySeparatorChar).Trim('\', '/')
+    if ([string]::IsNullOrWhiteSpace($rel)) {
+        throw "Refusing empty doc path from Source line: $($pages[$j].RelPath)"
+    }
     if (-not $rel.EndsWith(".md")) {
         $rel = "$rel.md"
     }

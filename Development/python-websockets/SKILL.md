@@ -1,3 +1,8 @@
+---
+name: python-websockets
+description: Build real-time WebSocket applications in Python using FastAPI, Django Channels, and the websockets library.
+---
+
 # WebSockets with Python — Python Web Development
 
 You are an expert in building real-time WebSocket applications in Python using FastAPI, Django Channels, and the standalone websockets library.
